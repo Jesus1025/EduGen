@@ -1,0 +1,15 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Workspace
+.gemini/
+.idea/
+.vscode/
+
+# Project specific
+backend/venv/
+backend/__pycache__/
+frontend/node_modules/
