@@ -3,3 +3,8 @@ uvicorn
 google-generativeai
 python-dotenv
 pydantic
+httpx
+google-auth
+itsdangerous
+python-docx>=0.8.11  # Para procesar archivos DOCX
+pypdf>=4.0.0  # Para procesar archivos PDF

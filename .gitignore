@@ -1,8 +1,21 @@
 # Python
 venv/
+.venv/
 __pycache__/
 *.pyc
 .env
+.env.local
+.env.*.local
+backend/.env
+backend/.env.local
+
+# Claves y credenciales (nunca versionar)
+*.pem
+*.p12
+*.key
+*credentials*.json
+*service-account*.json
+**/client_secret*.json
 
 # Workspace
 .gemini/

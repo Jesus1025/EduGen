@@ -47,6 +47,86 @@
             border-radius: 8px;
         }
 
+        /* Guía impresa: el profesor elige 1 de 10 estilos (localStorage). Variables en #output.guide-styled */
+        #output.guide-styled .page {
+            background: var(--gv-page, #fff);
+            color: var(--gv-ink, #0f172a);
+            gap: var(--gv-page-gap, 1.15rem);
+            border-radius: var(--gv-radius-page, 10px);
+            border: var(--gv-page-border, none);
+            box-shadow: var(--gv-page-shadow, 0 20px 40px rgba(0,0,0,0.12));
+            background-image: radial-gradient(var(--gv-dot, #cbd5e1) 0.5px, transparent 0.5px);
+            background-size: 14px 14px;
+        }
+        #output.guide-styled[data-pattern="plain"] .page {
+            background-image: none !important;
+        }
+        #output.guide-styled[data-pattern="lines"] .page {
+            background-image: repeating-linear-gradient(
+                0deg, transparent, transparent 12px,
+                color-mix(in srgb, var(--gv-ink, #64748b) 10%, transparent) 12px,
+                color-mix(in srgb, var(--gv-ink, #64748b) 10%, transparent) 13px
+            ) !important;
+            background-size: auto !important;
+        }
+        #output.guide-styled .guide-act-title {
+            color: var(--gv-accent, #be123c) !important;
+            border-left: var(--gv-title-accent-bar, none);
+            padding-left: var(--gv-title-accent-pad, 0);
+        }
+        #output.guide-styled .gv-curr-box {
+            background: var(--gv-curr-bg, #eef2ff) !important;
+            border-color: var(--gv-curr-border, #c7d2fe) !important;
+            border-radius: var(--gv-radius-card, 12px) !important;
+        }
+        #output.guide-styled .gv-curr-box .gv-curr-label {
+            color: var(--gv-curr-label, #4338ca) !important;
+        }
+        #output.guide-styled .gv-obj-shell {
+            background: var(--gv-obj-bg, #fffbeb) !important;
+            border-color: var(--gv-obj-border, #f59e0b) !important;
+            border-radius: var(--gv-radius-obj, 1.25rem) !important;
+        }
+        #output.guide-styled .gv-obj-shell .gv-obj-pill {
+            background: var(--gv-obj-badge, #fbbf24) !important;
+            color: var(--gv-obj-pill-ink, #0f172a) !important;
+        }
+        #output.guide-styled .gv-obj-shell h2 {
+            color: var(--gv-obj-title, #92400e) !important;
+        }
+        #output.guide-styled .gv-obj-shell .gv-obj-li-bullet {
+            color: var(--gv-obj-bullet, #d97706) !important;
+        }
+        #output.guide-styled .gv-obj-shell .gv-obj-li-text {
+            color: var(--gv-obj-text, #78350f) !important;
+        }
+        #output.guide-styled .gv-writer-shell {
+            background: var(--gv-panel, #eef2ff) !important;
+            border-color: var(--gv-panel-border, #c7d2fe) !important;
+            border-radius: var(--gv-radius-card, 12px) !important;
+        }
+        #output.guide-styled .gv-writer-shell .gv-writer-char {
+            color: var(--gv-panel-strong, #312e81) !important;
+        }
+        #output.guide-styled .gv-act3-inst {
+            color: var(--gv-panel-strong, #3730a3) !important;
+        }
+        #output.guide-styled .gv-act7-inst {
+            color: var(--gv-curr-label, #4f46e5) !important;
+        }
+        #output.guide-styled .gv-match-accent {
+            border-color: color-mix(in srgb, var(--gv-accent, #6366f1) 50%, #fff) !important;
+        }
+        #output.guide-styled .gv-trace-cell {
+            border-color: var(--gv-trace-border, #92400e) !important;
+            color: var(--gv-trace-text, #78350f) !important;
+            background: var(--gv-trace-fill, transparent) !important;
+        }
+        #output.guide-styled .g-soft-panel {
+            background: var(--gv-soft-bg, #f8fafc) !important;
+            border-color: var(--gv-soft-border, #e2e8f0) !important;
+        }
+
         .img-wrapper {
             position: relative;
             display: inline-block;
@@ -91,16 +171,310 @@
             transform: translateY(-2px);
         }
 
-        /* Print Override */
+        .top-shell {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            backdrop-filter: blur(10px);
+            background: linear-gradient(180deg, rgba(11,17,32,.92), rgba(11,17,32,.78));
+            border-bottom: 1px solid rgba(148,163,184,.2);
+        }
+        .panel {
+            background: linear-gradient(180deg, rgba(17,24,39,.78), rgba(15,23,42,.82));
+            border: 1px solid rgba(148,163,184,.25);
+            border-radius: 16px;
+            padding: 1rem;
+        }
+        .field {
+            background: rgba(2,6,23,.45);
+            border: 1px solid rgba(148,163,184,.25);
+            border-radius: 12px;
+            padding: .8rem .9rem;
+            color: #f8fafc;
+            outline: none;
+        }
+        .field:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(129,140,248,.2);
+        }
+        .field::placeholder { color: #94a3b8; }
+        .btn-ui {
+            border-radius: 12px;
+            font-size: .84rem;
+            font-weight: 800;
+            letter-spacing: .02em;
+            transition: all .2s ease;
+        }
+        .btn-ui:active { transform: scale(.98); }
+        .auth-chip {
+            background: rgba(99,102,241,.2);
+            border: 1px solid rgba(129,140,248,.35);
+            color: #c7d2fe;
+            border-radius: 999px;
+            padding: .32rem .65rem;
+            font-size: .73rem;
+            font-weight: 700;
+        }
+        .empty-state {
+            margin: 2.5rem auto;
+            max-width: 860px;
+            border: 1px dashed rgba(148,163,184,.35);
+            border-radius: 16px;
+            padding: 1.2rem;
+            text-align: center;
+            color: #94a3b8;
+            background: rgba(15,23,42,.35);
+        }
+        .theme-light body, body.theme-light {
+            background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+            color: #0f172a;
+        }
+        body.theme-light .top-shell {
+            background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
+            border-bottom: 1px solid rgba(15,23,42,.08);
+        }
+        body.theme-light .panel {
+            background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(248,250,252,.95));
+            border: 1px solid rgba(148,163,184,.35);
+        }
+        body.theme-light .field {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: rgba(148,163,184,.45);
+        }
+        body.theme-light .empty-state {
+            background: rgba(255,255,255,.85);
+            color: #475569;
+        }
+        .toast-wrap {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 120;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 360px;
+        }
+        .toast {
+            padding: .78rem .9rem;
+            border-radius: 12px;
+            border: 1px solid rgba(148,163,184,.35);
+            background: rgba(15,23,42,.96);
+            box-shadow: 0 12px 28px rgba(0,0,0,.35);
+            font-size: .83rem;
+            line-height: 1.35;
+        }
+        .toast.success { border-color: rgba(16,185,129,.55); }
+        .toast.error { border-color: rgba(244,63,94,.55); }
+        .toast.info { border-color: rgba(59,130,246,.55); }
+        .drive-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 110;
+            background: rgba(2,6,23,.65);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .drive-modal {
+            width: min(840px, 96vw);
+            max-height: 86vh;
+            overflow: auto;
+            background: linear-gradient(180deg, #111827 0%, #0b1223 100%);
+            border: 1px solid rgba(148,163,184,.28);
+            border-radius: 16px;
+            box-shadow: 0 18px 40px rgba(2,6,23,.55);
+            padding: 1rem;
+        }
+        .drive-list {
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+            margin-top: .8rem;
+        }
+        .drive-item {
+            width: 100%;
+            text-align: left;
+            border: 1px solid rgba(148,163,184,.25);
+            border-radius: 12px;
+            background: rgba(30,41,59,.45);
+            padding: .65rem .75rem;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+        .drive-item:hover {
+            border-color: rgba(129,140,248,.55);
+            background: rgba(51,65,85,.65);
+        }
+        .page[contenteditable="true"] {
+            outline: 3px dashed rgba(99,102,241,.45);
+            outline-offset: 6px;
+        }
+        .page[contenteditable="true"]:focus {
+            outline-color: rgba(79,70,229,.75);
+        }
+
+        /* Impresión / Guardar como PDF: una hoja = una página, sin recortes raros */
         @media print {
-            body { background: white !important; padding: 0 !important; margin: 0 !important; }
-            .no-print, .img-controls { display: none !important; }
-            .page {
-                box-shadow: none !important;
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+            html, body {
+                background: #fff !important;
+                color: #0f172a !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+            .no-print,
+            .no-print-area,
+            #loader,
+            #toast-wrap,
+            #empty-state {
+                display: none !important;
+            }
+            .img-controls,
+            .btn-img-ctrl {
+                display: none !important;
+            }
+            #output {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                padding: 0 !important;
                 margin: 0 !important;
-                page-break-after: always;
+                width: 100% !important;
+                max-width: none !important;
+            }
+            #output .page {
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 0 6mm 0 !important;
+                padding: 8mm 10mm !important;
+                box-shadow: none !important;
                 border-radius: 0 !important;
+                overflow: visible !important;
+                page-break-after: always;
+                break-after: page;
+                background: #fff !important;
+                color: #0f172a !important;
                 background-image: none !important;
+                gap: 0.75rem !important;
+            }
+            #output .page:last-child {
+                page-break-after: auto;
+                break-after: auto;
+                margin-bottom: 0 !important;
+            }
+            #output .img-wrapper {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            #output .page img {
+                max-height: 68mm !important;
+                min-height: 0 !important;
+                width: auto !important;
+                max-width: 100% !important;
+                object-fit: contain !important;
+            }
+            #output .print-avoid-break {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            #output .page[contenteditable="true"] {
+                outline: none !important;
+            }
+            /* Sin estilo docente: colores neutros en papel */
+            #output:not(.guide-styled) .guide-act-title {
+                color: #9f1239 !important;
+            }
+            #output:not(.guide-styled) .gv-curr-box {
+                background: #f1f5f9 !important;
+                border-color: #94a3b8 !important;
+            }
+            #output:not(.guide-styled) .gv-curr-box .gv-curr-label {
+                color: #334155 !important;
+            }
+            #output:not(.guide-styled) .gv-obj-shell {
+                background: #fffbeb !important;
+                border-color: #d97706 !important;
+            }
+            #output:not(.guide-styled) .gv-obj-shell h2,
+            #output:not(.guide-styled) .gv-obj-shell .gv-obj-li-text {
+                color: #422006 !important;
+            }
+            #output:not(.guide-styled) .gv-writer-shell {
+                background: #f8fafc !important;
+                border-color: #cbd5e1 !important;
+            }
+            #output:not(.guide-styled) .gv-writer-shell .gv-writer-char {
+                color: #0f172a !important;
+            }
+            #output:not(.guide-styled) .gv-act3-inst,
+            #output:not(.guide-styled) .gv-act7-inst {
+                color: #1e3a8a !important;
+            }
+            /* Con estilo elegido: PDF respeta la misma paleta */
+            #output.guide-styled .page {
+                background: var(--gv-page, #fff) !important;
+                color: var(--gv-ink, #0f172a) !important;
+                background-image: radial-gradient(var(--gv-dot, #cbd5e1) 0.5px, transparent 0.5px) !important;
+                background-size: 14px 14px !important;
+            }
+            #output.guide-styled[data-pattern="plain"] .page {
+                background-image: none !important;
+            }
+            #output.guide-styled[data-pattern="lines"] .page {
+                background-image: repeating-linear-gradient(
+                    0deg, transparent, transparent 12px,
+                    color-mix(in srgb, var(--gv-ink, #64748b) 10%, transparent) 12px,
+                    color-mix(in srgb, var(--gv-ink, #64748b) 10%, transparent) 13px
+                ) !important;
+                background-size: auto !important;
+            }
+            #output.guide-styled .guide-act-title {
+                color: var(--gv-accent, #9f1239) !important;
+                border-left: var(--gv-title-accent-bar, none) !important;
+                padding-left: var(--gv-title-accent-pad, 0) !important;
+            }
+            #output.guide-styled .gv-curr-box {
+                background: var(--gv-curr-bg, #f1f5f9) !important;
+                border-color: var(--gv-curr-border, #94a3b8) !important;
+            }
+            #output.guide-styled .gv-curr-box .gv-curr-label {
+                color: var(--gv-curr-label, #334155) !important;
+            }
+            #output.guide-styled .gv-obj-shell {
+                background: var(--gv-obj-bg, #fffbeb) !important;
+                border-color: var(--gv-obj-border, #d97706) !important;
+            }
+            #output.guide-styled .gv-obj-shell h2 {
+                color: var(--gv-obj-title, #422006) !important;
+            }
+            #output.guide-styled .gv-obj-shell .gv-obj-li-text {
+                color: var(--gv-obj-text, #422006) !important;
+            }
+            #output.guide-styled .gv-writer-shell {
+                background: var(--gv-panel, #f8fafc) !important;
+                border-color: var(--gv-panel-border, #cbd5e1) !important;
+            }
+            #output.guide-styled .gv-writer-shell .gv-writer-char {
+                color: var(--gv-panel-strong, #0f172a) !important;
+            }
+            #output.guide-styled .gv-act3-inst {
+                color: var(--gv-panel-strong, #1e3a8a) !important;
+            }
+            #output.guide-styled .gv-act7-inst {
+                color: var(--gv-curr-label, #1e3a8a) !important;
+            }
+            #output.guide-styled .g-soft-panel {
+                background: var(--gv-soft-bg, #f8fafc) !important;
+                border-color: var(--gv-soft-border, #e2e8f0) !important;
             }
         }
 
@@ -112,28 +486,44 @@
 <body>
 
     <!-- Header / Dashboard -->
-    <div class="no-print no-print-area sticky top-0 z-50 p-6 flex flex-col gap-4 shadow-2xl">
-        <div class="max-w-6xl mx-auto w-full flex justify-between items-center">
+    <div class="no-print no-print-area top-shell p-4 md:p-6 flex flex-col gap-4 shadow-2xl">
+        <div class="max-w-6xl mx-auto w-full flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
             <div class="flex items-center gap-4">
                 <h1 class="text-3xl font-black italic tracking-tighter text-indigo-400">EDUGEN <span class="text-white">PRO</span></h1>
                 <div class="h-6 w-px bg-slate-700"></div>
                 <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Generador de Material NEEP</p>
             </div>
-            <div class="flex gap-2">
-                <button onclick="toggleTraceMaster()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm font-bold transition-all border border-slate-700">✏️ TRAZADO: ON</button>
-                <button onclick="window.print()" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-sm font-black shadow-lg shadow-indigo-600/20 transition-all">🖨️ IMPRIMIR PDF</button>
+            <div class="flex flex-wrap gap-2 items-center">
+                <div id="auth-status" class="hidden auth-chip"></div>
+                <button id="btn-login" onclick="loginGoogle()" class="btn-ui px-4 py-2 bg-white text-slate-900 hover:bg-slate-100 border border-slate-300">ENTRAR CON GOOGLE</button>
+                <button id="btn-logout" onclick="logout()" class="hidden btn-ui px-4 py-2 bg-rose-600 hover:bg-rose-500 border border-rose-400">CERRAR SESION</button>
+                <button id="btn-theme" onclick="toggleTheme()" class="btn-ui px-4 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-500">🌗 TEMA</button>
+                <button id="btn-edit-mode" onclick="toggleEditMode()" class="btn-ui px-4 py-2 bg-amber-600 hover:bg-amber-500 border border-amber-400">📝 EDITAR: OFF</button>
+                <button onclick="toggleTraceMaster()" class="btn-ui px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700">✏️ TRAZADO: ON</button>
+                <button type="button" onclick="window.print()" title="Usa &quot;Guardar como PDF&quot; en el diálogo del navegador" class="btn-ui px-6 py-2 bg-indigo-600 hover:bg-indigo-500 border border-indigo-400 shadow-lg shadow-indigo-600/20">🖨️ IMPRIMIR / PDF</button>
+                <label class="flex items-center gap-2 text-[11px] font-bold text-slate-300 uppercase tracking-tight">
+                    <span class="whitespace-nowrap">Estilo guía</span>
+                    <select id="guide-style-select" class="text-slate-900 rounded-lg px-2 py-1.5 text-xs font-semibold border border-slate-400 max-w-[220px] cursor-pointer"></select>
+                </label>
             </div>
         </div>
         
-        <div class="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-4 gap-4">
-            <input id="concept" type="text" placeholder="¿Qué vamos a enseñar? (Ej: El Corazón)" class="md:col-span-2 bg-slate-900/50 border border-slate-700 rounded-xl p-3 text-white focus:border-indigo-500 outline-none">
-            <input id="grade" type="text" placeholder="Grado (Ej: 3ro Básico)" class="bg-slate-900/50 border border-slate-700 rounded-xl p-3 text-white focus:border-indigo-500 outline-none">
-            <button onclick="runIA()" id="btn-run" class="bg-white text-slate-900 rounded-xl font-black p-3 hover:bg-indigo-50 transition-all active:scale-95 shadow-xl">GENERAR AHORA ✨</button>
+        <div class="max-w-6xl mx-auto w-full panel">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <input id="concept" type="text" placeholder="¿Qué vamos a enseñar? (Ej: El Corazón)" class="field md:col-span-2">
+                <input id="grade" type="text" placeholder="Grado (Ej: 3ro Básico)" class="field">
+                <button onclick="runIA()" id="btn-run" class="btn-ui bg-white text-slate-900 rounded-xl font-black p-3 hover:bg-indigo-50 shadow-xl">GENERAR AHORA ✨</button>
+            </div>
+            <p class="mt-3 text-xs text-slate-400">Flujo recomendado: inicia sesión, genera una guía y guárdala en Drive.</p>
+        </div>
+        <div class="max-w-6xl mx-auto w-full mt-2 flex flex-wrap gap-2">
+            <button id="btn-drive-export" onclick="exportGuideToDrive()" class="hidden btn-ui px-4 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-sm font-bold transition-all">GUARDAR EN DRIVE</button>
+            <button id="btn-drive-import" onclick="importGuideFromDrive()" class="hidden btn-ui px-4 py-2 bg-sky-600 hover:bg-sky-500 rounded-lg text-sm font-bold transition-all">IMPORTAR DESDE DRIVE</button>
         </div>
     </div>
 
     <!-- Loader Overlay -->
-    <div id="loader" class="hidden fixed inset-0 z-[100] bg-slate-900/90 backdrop-blur-xl flex flex-center items-center justify-center">
+    <div id="loader" class="no-print hidden fixed inset-0 z-[100] bg-slate-900/90 backdrop-blur-xl flex flex-center items-center justify-center">
         <div class="text-center">
             <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-indigo-500 border-t-transparent mb-4"></div>
             <p class="text-xl font-bold text-white tracking-tight" id="loader-msg">Diseñando actividades pedagógicas...</p>
@@ -141,56 +531,720 @@
     </div>
 
     <!-- Page Container -->
-    <div id="output" class="hidden py-10 flex flex-col items-center">
+    <div id="output" class="hidden py-10 px-3 md:px-0 flex flex-col items-center guide-print-root">
         <!-- Content will be injected here -->
+    </div>
+
+    <!-- Evaluation Container -->
+    <div id="evaluation-container" class="max-w-6xl mx-auto w-full hidden px-4 md:px-0 py-6"></div>
+
+    <!-- Evaluation Modal -->
+    <div id="evaluation-modal" class="fixed inset-0 z-[200] hidden items-center justify-center bg-slate-950/80 p-4">
+        <div class="w-full max-w-3xl rounded-3xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between gap-4 bg-slate-800 px-6 py-4 border-b border-slate-700">
+                <div>
+                    <h2 class="text-lg font-bold text-white">Generar evaluación desde documento</h2>
+                    <p class="text-sm text-slate-400">Carga un PDF, DOCX o TXT y genera hasta 15 preguntas con niveles Bloom.</p>
+                </div>
+                <button type="button" onclick="hideEvaluationModal()" class="text-slate-300 hover:text-white text-2xl leading-none">✕</button>
+            </div>
+            <form id="evaluation-form" onsubmit="handleDocumentUpload(event)" class="space-y-4 p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <label class="flex flex-col gap-2 text-sm text-slate-200">
+                        Archivo
+                        <input id="evaluation-file" type="file" accept=".pdf,.docx,.txt" class="field bg-slate-950 border-slate-700 text-slate-100" />
+                    </label>
+                    <label class="flex flex-col gap-2 text-sm text-slate-200">
+                        Dificultad
+                        <select id="evaluation-difficulty" class="field bg-slate-950 border-slate-700 text-slate-100">
+                            <option value="mixed">Mixto</option>
+                            <option value="easy">Fácil</option>
+                            <option value="medium">Medio</option>
+                            <option value="hard">Difícil</option>
+                        </select>
+                    </label>
+                </div>
+                <label class="flex flex-col gap-2 text-sm text-slate-200">
+                    Número de preguntas
+                    <input id="evaluation-items-count" type="number" min="3" max="15" value="10" class="field bg-slate-950 border-slate-700 text-slate-100" />
+                </label>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <button type="submit" class="btn-ui w-full sm:w-auto px-6 py-3 bg-orange-600 hover:bg-orange-500 border border-orange-400 rounded-lg text-white font-bold">Generar evaluación</button>
+                    <button type="button" onclick="hideEvaluationModal()" class="btn-ui w-full sm:w-auto px-6 py-3 bg-slate-700 hover:bg-slate-600 border border-slate-600 rounded-lg text-white">Cancelar</button>
+                </div>
+                <p class="text-xs text-slate-500">Solo TXT, PDF y DOCX. Evita archivos con más de 10 MB.</p>
+            </form>
+        </div>
+    </div>
+
+    <div class="no-print flex justify-center gap-3 pb-8">
+        <button id="btn-add-page" onclick="addExtraPageWithIA()" class="hidden btn-ui px-5 py-3 bg-violet-600 hover:bg-violet-500 border border-violet-400 rounded-xl shadow-lg shadow-violet-900/30">
+            ＋ Crear otra hoja con IA
+        </button>
+        <button id="btn-evaluation" onclick="showEvaluationModal()" class="btn-ui px-5 py-3 bg-orange-600 hover:bg-orange-500 border border-orange-400 rounded-xl shadow-lg shadow-orange-900/30">
+            📋 Generar Evaluación
+        </button>
+    </div>
+    <div id="empty-state" class="empty-state no-print">
+        <p class="text-base font-bold text-slate-200">Todavía no hay una guía generada.</p>
+        <p class="mt-1 text-sm">Completa concepto y grado, luego pulsa <b>GENERAR AHORA</b>.</p>
+    </div>
+    <div id="toast-wrap" class="toast-wrap no-print"></div>
+    <div id="drive-modal-backdrop" class="drive-modal-backdrop no-print">
+        <div class="drive-modal">
+            <div class="flex items-center justify-between gap-2">
+                <h3 class="text-lg font-black text-white">Importar desde Google Drive</h3>
+                <button onclick="closeDriveModal()" class="btn-ui px-3 py-1 bg-slate-700 hover:bg-slate-600 border border-slate-500">Cerrar</button>
+            </div>
+            <p class="text-sm text-slate-400 mt-1">Elige un archivo reciente. Si contiene JSON de guía, lo cargaremos automáticamente.</p>
+            <div id="drive-modal-list" class="drive-list"></div>
+        </div>
     </div>
 
     <script>
         let isTracing = true;
+        let isEditMode = false;
         let guideData = null;
+        let currentUser = null;
+        let currentTheme = localStorage.getItem('edugen-theme') || 'dark';
         const IMAGE_SUFFIX = "Minimalist children's educational illustration, flat vector art, thick black outlines, pure white background, no labels, no text.";
+        const API_BASE = window.location.origin;
+
+        function escHtml(s) {
+            return String(s ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function apiErrDetail(data) {
+            if (!data || typeof data !== 'object') return '';
+            const d = data.detail ?? data.message;
+            if (typeof d === 'string') return d;
+            if (Array.isArray(d)) return d.map((x) => (x && x.msg) || JSON.stringify(x)).join('; ');
+            try {
+                return JSON.stringify(d);
+            } catch {
+                return String(d);
+            }
+        }
+
+        function safeImagePrompt(p) {
+            const t = String(p ?? '').trim();
+            if (t.length >= 2) return t;
+            const c = guideData?.concept || document.getElementById('concept')?.value || 'educación';
+            return `simple educational illustration about ${c}, one clear subject, for children`;
+        }
+
+        function buildAiImageUrl(prompt, seed = Math.random()) {
+            const s = safeImagePrompt(prompt);
+            return `${API_BASE}/generate-image?prompt=${encodeURIComponent(s)}&seed=${encodeURIComponent(String(seed))}`;
+        }
+
+        function guideImageAttrs(prompt, imgClass) {
+            const s = safeImagePrompt(prompt);
+            const enc = encodeURIComponent(s);
+            return `class="${imgClass}" src="${buildAiImageUrl(s)}" data-img-p="${enc}" onerror="handleGuideImageError(this)" loading="lazy" decoding="async" alt="Ilustración educativa"`;
+        }
+
+        function refreshGuideImage(img, prompt) {
+            const s = safeImagePrompt(prompt);
+            img.setAttribute('data-img-p', encodeURIComponent(s));
+            img.dataset.imgRetry = '0';
+            img.src = buildAiImageUrl(s, Date.now());
+            img.style.opacity = '0.5';
+            img.onload = () => { img.style.opacity = '1'; };
+        }
+
+        function handleOutputClick(ev) {
+            const regen = ev.target.closest('.js-regen-img');
+            if (regen) {
+                ev.preventDefault();
+                let p = '';
+                try { p = decodeURIComponent(regen.getAttribute('data-prompt') || ''); } catch (e) { p = ''; }
+                const wrapper = regen.closest('.img-wrapper');
+                const img = wrapper && wrapper.querySelector('img');
+                if (img) refreshGuideImage(img, p);
+                return;
+            }
+            const editB = ev.target.closest('.js-edit-img');
+            if (editB) {
+                ev.preventDefault();
+                const wrapper = editB.closest('.img-wrapper');
+                const img = wrapper && wrapper.querySelector('img');
+                if (!img) return;
+                let cur = '';
+                try { cur = decodeURIComponent(img.getAttribute('data-img-p') || ''); } catch (e) { cur = ''; }
+                const def = cur || safeImagePrompt(guideData && guideData.concept);
+                const newPrompt = window.prompt('Describe qué quieres que aparezca en la imagen:', def);
+                if (newPrompt) refreshGuideImage(img, newPrompt);
+            }
+        }
+
+        function handleGuideImageError(img) {
+            const raw = img.getAttribute('data-img-p') || '';
+            let p = '';
+            try { p = decodeURIComponent(raw); } catch (e) { p = safeImagePrompt(''); }
+            if (!p) p = safeImagePrompt('');
+            let retry = parseInt(img.dataset.imgRetry || '0', 10);
+            if (retry >= 5) {
+                img.style.opacity = '1';
+                img.alt = 'Imagen no disponible';
+                return;
+            }
+            img.dataset.imgRetry = String(retry + 1);
+            img.src = buildAiImageUrl(p, Date.now() + '_' + (retry + 1));
+        }
+
+        function notify(message, type = 'info', timeout = 3200) {
+            const wrap = document.getElementById('toast-wrap');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            wrap.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(6px)';
+                setTimeout(() => toast.remove(), 220);
+            }, timeout);
+        }
+
+        function applyTheme() {
+            document.body.classList.toggle('theme-light', currentTheme === 'light');
+            const btn = document.getElementById('btn-theme');
+            if (btn) btn.innerText = currentTheme === 'light' ? '🌙 OSCURO' : '🌞 CLARO';
+        }
+
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            localStorage.setItem('edugen-theme', currentTheme);
+            applyTheme();
+        }
+
+        function applyEditModeToPages() {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach((page) => {
+                page.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+                page.spellcheck = isEditMode;
+            });
+            const editBtn = document.getElementById('btn-edit-mode');
+            if (editBtn) {
+                editBtn.innerText = `📝 EDITAR: ${isEditMode ? 'ON' : 'OFF'}`;
+                editBtn.classList.toggle('bg-amber-600', !isEditMode);
+                editBtn.classList.toggle('hover:bg-amber-500', !isEditMode);
+                editBtn.classList.toggle('border-amber-400', !isEditMode);
+                editBtn.classList.toggle('bg-emerald-600', isEditMode);
+                editBtn.classList.toggle('hover:bg-emerald-500', isEditMode);
+                editBtn.classList.toggle('border-emerald-400', isEditMode);
+            }
+        }
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            applyEditModeToPages();
+            notify(
+                isEditMode
+                    ? "Modo edición activado. Ahora puedes editar texto directamente sobre la guía."
+                    : "Modo edición desactivado.",
+                "info"
+            );
+        }
+
+        function loginGoogle() {
+            window.location.href = `${API_BASE}/auth/google/login`;
+        }
+
+        async function logout() {
+            await fetch(`${API_BASE}/auth/logout`, {
+                method: 'POST',
+                credentials: 'include'
+            });
+            currentUser = null;
+            updateAuthUi();
+            notify("Sesión cerrada", "info");
+        }
+
+        function updateAuthUi() {
+            const status = document.getElementById('auth-status');
+            const loginBtn = document.getElementById('btn-login');
+            const logoutBtn = document.getElementById('btn-logout');
+            const runBtn = document.getElementById('btn-run');
+            const driveExportBtn = document.getElementById('btn-drive-export');
+            const driveImportBtn = document.getElementById('btn-drive-import');
+            const addPageBtn = document.getElementById('btn-add-page');
+
+            if (currentUser) {
+                status.classList.remove('hidden');
+                status.innerText = `Hola, ${currentUser.name || currentUser.email}`;
+                loginBtn.classList.add('hidden');
+                logoutBtn.classList.remove('hidden');
+                driveExportBtn.classList.remove('hidden');
+                driveImportBtn.classList.remove('hidden');
+                if (guideData) addPageBtn.classList.remove('hidden');
+                runBtn.disabled = false;
+                runBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+                status.classList.add('hidden');
+                status.innerText = "";
+                loginBtn.classList.remove('hidden');
+                logoutBtn.classList.add('hidden');
+                driveExportBtn.classList.add('hidden');
+                driveImportBtn.classList.add('hidden');
+                addPageBtn.classList.add('hidden');
+                runBtn.disabled = true;
+                runBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function createSafeFilename() {
+            const concept = (guideData?.concept || document.getElementById('concept').value || 'guia').toLowerCase();
+            const safe = concept.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'guia';
+            return `edugen-${safe}-${Date.now()}.json`;
+        }
+
+        const GUIDE_STYLE_STORAGE_KEY = 'edugen_prof_guide_style_v1';
+
+        const GUIDE_STYLE_CATALOG = {
+            s01: { label: '1 · Clásico aula', pattern: 'dots', vars: { '--gv-page': '#ffffff', '--gv-ink': '#0f172a', '--gv-dot': '#cbd5e1', '--gv-accent': '#be123c', '--gv-curr-bg': '#eef2ff', '--gv-curr-border': '#a5b4fc', '--gv-curr-label': '#4338ca', '--gv-obj-bg': '#fffbeb', '--gv-obj-border': '#fbbf24', '--gv-obj-badge': '#f59e0b', '--gv-obj-title': '#92400e', '--gv-obj-text': '#78350f', '--gv-obj-bullet': '#d97706', '--gv-panel': '#eef2ff', '--gv-panel-border': '#c7d2fe', '--gv-panel-strong': '#312e81', '--gv-soft-bg': '#f8fafc', '--gv-soft-border': '#e2e8f0', '--gv-trace-border': '#b45309', '--gv-trace-text': '#78350f', '--gv-page-gap': '1.1rem', '--gv-radius-page': '10px', '--gv-radius-card': '12px', '--gv-radius-obj': '1.25rem', '--gv-page-shadow': '0 18px 40px rgba(15,23,42,0.1)' } },
+            s02: { label: '2 · Océano claro', pattern: 'lines', vars: { '--gv-page': '#ecfeff', '--gv-ink': '#134e4a', '--gv-dot': '#5eead4', '--gv-accent': '#0f766e', '--gv-curr-bg': '#cffafe', '--gv-curr-border': '#22d3ee', '--gv-curr-label': '#0e7490', '--gv-obj-bg': '#ccfbf1', '--gv-obj-border': '#2dd4bf', '--gv-obj-badge': '#14b8a6', '--gv-obj-title': '#115e59', '--gv-obj-text': '#0f766e', '--gv-obj-bullet': '#0d9488', '--gv-panel': '#e0f2fe', '--gv-panel-border': '#38bdf8', '--gv-panel-strong': '#0c4a6e', '--gv-soft-bg': '#f0fdfa', '--gv-soft-border': '#99f6e4', '--gv-trace-border': '#0f766e', '--gv-trace-text': '#134e4a', '--gv-page-gap': '1rem', '--gv-radius-page': '12px', '--gv-radius-card': '16px', '--gv-radius-obj': '1.5rem', '--gv-page-shadow': '0 14px 32px rgba(13,148,136,0.12)' } },
+            s03: { label: '3 · Bosque vivo', pattern: 'dots', vars: { '--gv-page': '#f7fee7', '--gv-ink': '#14532d', '--gv-dot': '#bef264', '--gv-accent': '#166534', '--gv-curr-bg': '#ecfccb', '--gv-curr-border': '#84cc16', '--gv-curr-label': '#365314', '--gv-obj-bg': '#dcfce7', '--gv-obj-border': '#4ade80', '--gv-obj-badge': '#22c55e', '--gv-obj-title': '#166534', '--gv-obj-text': '#3f6212', '--gv-obj-bullet': '#15803d', '--gv-panel': '#d9f99d', '--gv-panel-border': '#65a30d', '--gv-panel-strong': '#14532d', '--gv-soft-bg': '#f0fdf4', '--gv-soft-border': '#bbf7d0', '--gv-trace-border': '#365314', '--gv-trace-text': '#14532d', '--gv-page-gap': '1.05rem', '--gv-radius-page': '8px', '--gv-radius-card': '10px', '--gv-radius-obj': '1rem', '--gv-page-shadow': '0 16px 34px rgba(21,128,61,0.1)' } },
+            s04: { label: '4 · Atardecer', pattern: 'plain', vars: { '--gv-page': '#fff7ed', '--gv-ink': '#7c2d12', '--gv-dot': 'transparent', '--gv-accent': '#c2410c', '--gv-curr-bg': '#ffedd5', '--gv-curr-border': '#fb923c', '--gv-curr-label': '#9a3412', '--gv-obj-bg': '#fed7aa', '--gv-obj-border': '#f97316', '--gv-obj-badge': '#ea580c', '--gv-obj-title': '#9a3412', '--gv-obj-text': '#7c2d12', '--gv-obj-bullet': '#ea580c', '--gv-panel': '#ffe4e6', '--gv-panel-border': '#fb7185', '--gv-panel-strong': '#881337', '--gv-soft-bg': '#fff1f2', '--gv-soft-border': '#fecdd3', '--gv-trace-border': '#c2410c', '--gv-trace-text': '#7c2d12', '--gv-page-gap': '1.15rem', '--gv-radius-page': '14px', '--gv-radius-card': '18px', '--gv-radius-obj': '1.5rem', '--gv-page-shadow': '0 20px 44px rgba(234,88,12,0.12)' } },
+            s05: { label: '5 · Lavanda suave', pattern: 'dots', vars: { '--gv-page': '#faf5ff', '--gv-ink': '#4c1d95', '--gv-dot': '#e9d5ff', '--gv-accent': '#7c3aed', '--gv-curr-bg': '#ede9fe', '--gv-curr-border': '#c4b5fd', '--gv-curr-label': '#5b21b6', '--gv-obj-bg': '#f3e8ff', '--gv-obj-border': '#d8b4fe', '--gv-obj-badge': '#a855f7', '--gv-obj-title': '#6b21a8', '--gv-obj-text': '#581c87', '--gv-obj-bullet': '#9333ea', '--gv-panel': '#ede9fe', '--gv-panel-border': '#a78bfa', '--gv-panel-strong': '#4c1d95', '--gv-soft-bg': '#faf5ff', '--gv-soft-border': '#e9d5ff', '--gv-trace-border': '#6b21a8', '--gv-trace-text': '#4c1d95', '--gv-page-gap': '1.1rem', '--gv-radius-page': '16px', '--gv-radius-card': '16px', '--gv-radius-obj': '1.4rem', '--gv-page-shadow': '0 18px 40px rgba(91,33,182,0.1)' } },
+            s06: { label: '6 · Pizarra limpia', pattern: 'lines', vars: { '--gv-page': '#f8fafc', '--gv-ink': '#0f172a', '--gv-dot': '#94a3b8', '--gv-accent': '#0f172a', '--gv-curr-bg': '#e2e8f0', '--gv-curr-border': '#64748b', '--gv-curr-label': '#0f172a', '--gv-obj-bg': '#f1f5f9', '--gv-obj-border': '#94a3b8', '--gv-obj-badge': '#64748b', '--gv-obj-title': '#0f172a', '--gv-obj-text': '#334155', '--gv-obj-bullet': '#475569', '--gv-panel': '#e2e8f0', '--gv-panel-border': '#94a3b8', '--gv-panel-strong': '#020617', '--gv-soft-bg': '#f1f5f9', '--gv-soft-border': '#cbd5e1', '--gv-trace-border': '#334155', '--gv-trace-text': '#0f172a', '--gv-page-gap': '0.85rem', '--gv-radius-page': '4px', '--gv-radius-card': '6px', '--gv-radius-obj': '0.5rem', '--gv-title-accent-bar': '4px solid #0f172a', '--gv-title-accent-pad': '0.45rem', '--gv-page-shadow': '0 8px 24px rgba(15,23,42,0.08)' } },
+            s07: { label: '7 · Papel kraft', pattern: 'plain', vars: { '--gv-page': '#faf8f5', '--gv-ink': '#44403c', '--gv-dot': 'transparent', '--gv-accent': '#a16207', '--gv-curr-bg': '#e7e5e4', '--gv-curr-border': '#a8a29e', '--gv-curr-label': '#57534e', '--gv-obj-bg': '#fef3c7', '--gv-obj-border': '#d6d3d1', '--gv-obj-badge': '#ca8a04', '--gv-obj-title': '#78350f', '--gv-obj-text': '#57534e', '--gv-obj-bullet': '#b45309', '--gv-panel': '#f5f5f4', '--gv-panel-border': '#d6d3d1', '--gv-panel-strong': '#292524', '--gv-soft-bg': '#fafaf9', '--gv-soft-border': '#d6d3d1', '--gv-trace-border': '#92400e', '--gv-trace-text': '#44403c', '--gv-page-gap': '1rem', '--gv-radius-page': '2px', '--gv-radius-card': '4px', '--gv-radius-obj': '0.35rem', '--gv-page-border': '1px solid #d6d3d1', '--gv-page-shadow': 'none' } },
+            s08: { label: '8 · Citrus energía', pattern: 'dots', vars: { '--gv-page': '#fefce8', '--gv-ink': '#422006', '--gv-dot': '#fde047', '--gv-accent': '#ca8a04', '--gv-curr-bg': '#fef9c3', '--gv-curr-border': '#eab308', '--gv-curr-label': '#854d0e', '--gv-obj-bg': '#fef08a', '--gv-obj-border': '#facc15', '--gv-obj-badge': '#eab308', '--gv-obj-title': '#854d0e', '--gv-obj-text': '#713f12', '--gv-obj-bullet': '#ca8a04', '--gv-panel': '#fef9c3', '--gv-panel-border': '#facc15', '--gv-panel-strong': '#713f12', '--gv-soft-bg': '#fffbeb', '--gv-soft-border': '#fde68a', '--gv-trace-border': '#a16207', '--gv-trace-text': '#422006', '--gv-page-gap': '1.2rem', '--gv-radius-page': '18px', '--gv-radius-card': '20px', '--gv-radius-obj': '1.6rem', '--gv-page-shadow': '0 22px 48px rgba(202,138,4,0.15)' } },
+            s09: { label: '9 · Mínimo (tinta)', pattern: 'plain', vars: { '--gv-page': '#ffffff', '--gv-ink': '#111827', '--gv-dot': 'transparent', '--gv-accent': '#111827', '--gv-curr-bg': '#f9fafb', '--gv-curr-border': '#111827', '--gv-curr-label': '#111827', '--gv-obj-bg': '#ffffff', '--gv-obj-border': '#111827', '--gv-obj-badge': '#111827', '--gv-obj-pill-ink': '#ffffff', '--gv-obj-title': '#111827', '--gv-obj-text': '#374151', '--gv-obj-bullet': '#111827', '--gv-panel': '#f9fafb', '--gv-panel-border': '#111827', '--gv-panel-strong': '#111827', '--gv-soft-bg': '#ffffff', '--gv-soft-border': '#d1d5db', '--gv-trace-border': '#111827', '--gv-trace-text': '#111827', '--gv-trace-fill': '#f9fafb', '--gv-page-gap': '0.75rem', '--gv-radius-page': '0', '--gv-radius-card': '0', '--gv-radius-obj': '0', '--gv-page-shadow': 'none', '--gv-title-accent-bar': '3px solid #111827', '--gv-title-accent-pad': '0.4rem' } },
+            s10: { label: '10 · Aula viva', pattern: 'dots', vars: { '--gv-page': '#fdf4ff', '--gv-ink': '#581c87', '--gv-dot': '#f0abfc', '--gv-accent': '#db2777', '--gv-curr-bg': '#fce7f3', '--gv-curr-border': '#f472b6', '--gv-curr-label': '#9d174d', '--gv-obj-bg': '#fef3c7', '--gv-obj-border': '#38bdf8', '--gv-obj-badge': '#0ea5e9', '--gv-obj-title': '#0c4a6e', '--gv-obj-text': '#581c87', '--gv-obj-bullet': '#db2777', '--gv-panel': '#e0f2fe', '--gv-panel-border': '#7dd3fc', '--gv-panel-strong': '#0c4a6e', '--gv-soft-bg': '#fdf2f8', '--gv-soft-border': '#f9a8d4', '--gv-trace-border': '#be185d', '--gv-trace-text': '#831843', '--gv-page-gap': '1.2rem', '--gv-radius-page': '20px', '--gv-radius-card': '22px', '--gv-radius-obj': '1.75rem', '--gv-page-shadow': '0 24px 50px rgba(219,39,119,0.14)' } },
+        };
+
+        function getProfGuideStyleId() {
+            const v = localStorage.getItem(GUIDE_STYLE_STORAGE_KEY);
+            return v && GUIDE_STYLE_CATALOG[v] ? v : 's01';
+        }
+
+        function setProfGuideStyleId(id) {
+            if (GUIDE_STYLE_CATALOG[id]) localStorage.setItem(GUIDE_STYLE_STORAGE_KEY, id);
+        }
+
+        function initGuideStylePicker() {
+            const sel = document.getElementById('guide-style-select');
+            if (!sel) return;
+            sel.innerHTML = '';
+            Object.keys(GUIDE_STYLE_CATALOG).sort().forEach((id) => {
+                const o = document.createElement('option');
+                o.value = id;
+                o.textContent = GUIDE_STYLE_CATALOG[id].label;
+                sel.appendChild(o);
+            });
+            sel.value = getProfGuideStyleId();
+            sel.addEventListener('change', () => {
+                setProfGuideStyleId(sel.value);
+                if (guideData) {
+                    renderAllPages(guideData);
+                    notify('Estilo aplicado a la guía.', 'success', 2200);
+                }
+            });
+        }
+
+        function applyGuideStyleToOutput() {
+            const out = document.getElementById('output');
+            if (!out) return;
+            const id = getProfGuideStyleId();
+            const pack = GUIDE_STYLE_CATALOG[id] || GUIDE_STYLE_CATALOG.s01;
+            out.classList.add('guide-styled');
+            out.setAttribute('data-pattern', pack.pattern);
+            Object.entries(pack.vars).forEach(([k, v]) => out.style.setProperty(k, v));
+        }
+
+        const GUIDE_LAYOUT_IDS = new Set(['standard', 'compact', 'visual_heavy', 'spread']);
+
+        function clampGuideLayout(lv) {
+            const s = String(lv || '').toLowerCase().trim();
+            return GUIDE_LAYOUT_IDS.has(s) ? s : 'standard';
+        }
+
+        /** Disposición real de la guía (cada generación el backend elige una). */
+        function guideLayoutProfile(lv) {
+            const L = clampGuideLayout(lv);
+            return {
+                lv: L,
+                hdrBar: L === 'compact' ? 'flex justify-between items-end border-b-2 border-black pb-1 mb-3' : 'flex justify-between items-end border-b-4 border-black pb-2 mb-4',
+                logoBox: L === 'compact' ? 'w-12 h-12 text-[8px]' : 'w-16 h-16 text-[10px]',
+                nameRow: L === 'compact' ? 'text-lg' : 'text-xl',
+                currPad: L === 'compact' ? 'p-2 rounded-lg' : 'p-3 rounded-xl',
+                currText: L === 'compact' ? 'text-[10px]' : 'text-xs',
+                objPad: L === 'compact' ? 'p-4 mt-2' : 'p-6 mt-4',
+                objTitle: L === 'compact' ? 'text-xl md:text-2xl mb-2' : 'text-2xl md:text-3xl mb-3',
+                actTitle: L === 'compact' ? 'text-xl' : 'text-2xl',
+                actDescMb: L === 'compact' ? 'mb-4' : 'mb-8',
+                act1Row: L === 'visual_heavy' ? 'flex flex-col items-center text-center gap-4' : L === 'compact' ? 'flex items-center gap-3' : 'flex items-center gap-6',
+                act1ItemPad: L === 'compact' ? 'p-2 rounded-2xl' : 'p-4 rounded-3xl',
+                act1Img: L === 'visual_heavy'
+                    ? 'w-full max-w-[15rem] h-48 rounded-2xl object-cover bg-slate-100 border-2 border-slate-100 min-h-[10rem]'
+                    : L === 'compact'
+                    ? 'w-16 h-16 rounded-xl object-cover bg-slate-100 border-2 border-slate-100 min-h-[4rem]'
+                    : 'w-24 h-24 rounded-2xl object-cover bg-slate-100 border-2 border-slate-100 min-h-[6rem]',
+                a3Flex: L === 'compact' ? 'flex flex-col sm:flex-row flex-wrap justify-center gap-6' : 'flex justify-around gap-10',
+                a3Box: L === 'visual_heavy' ? 'w-64 h-64' : L === 'compact' ? 'w-44 h-44' : 'w-56 h-56',
+                writerChar: L === 'compact' ? 'text-2xl w-9' : 'text-4xl w-12',
+                writerBox: L === 'compact' ? 'w-9 h-9 text-2xl' : 'w-12 h-12 text-3xl',
+                traceCell: L === 'compact' ? 'w-10 h-10 text-2xl' : 'w-14 h-14 text-4xl',
+                a7ImgWrap: L === 'visual_heavy' ? 'min-h-[18rem] h-80 md:h-96' : L === 'compact' ? 'min-h-[10rem] h-52' : 'min-h-[14rem] h-64 md:h-80',
+            };
+        }
+
+        function normalizeGuideData(raw) {
+            const fallbackConcept = document.getElementById('concept')?.value || 'Tema';
+            const fallbackGrade = document.getElementById('grade')?.value || '---';
+            const data = raw || {};
+            const concept = data.concept || fallbackConcept;
+            const levelsIn = data.levels && typeof data.levels === 'object' ? data.levels : {};
+
+            function coalesceList(val, fallback) {
+                if (Array.isArray(val) && val.length) return val;
+                if (val && typeof val === 'object' && !Array.isArray(val)) return [val];
+                return fallback;
+            }
+            function mergeAct(def, inc) {
+                const i = inc && typeof inc === 'object' ? inc : {};
+                return { ...def, ...i };
+            }
+
+            const def1 = {
+                title: 'Introducción',
+                description: 'Descripción no disponible',
+                items: [{ name: concept, info: 'Contenido base', prompt: concept }],
+            };
+            const def2 = {
+                title: 'Relacionar',
+                description: 'Descripción no disponible',
+                pairs: [{ left: concept, right: 'Información principal', emoji: '📘' }],
+            };
+            const def3 = {
+                title: 'Selección visual',
+                description: 'Descripción no disponible',
+                instruction: 'Selecciona la opción correcta',
+                options: [{ label: 'Opción A', prompt: concept }],
+            };
+            const def4 = {
+                title: 'Copiar oración',
+                description: 'Descripción no disponible',
+                phrase: `${concept.toUpperCase()} ES VIDA`,
+            };
+            const def5 = {
+                title: 'Trazar',
+                description: 'Descripción no disponible',
+                words: [{ word: concept.toUpperCase(), emoji: '✏️' }],
+            };
+            const def6 = {
+                title: 'Taller 3D',
+                description: 'Descripción no disponible',
+                steps: [{ step: '1', name: 'Paso 1', desc: 'Sigue la actividad guiada.', color: 'blue' }],
+            };
+            const def7 = {
+                title: 'Pintar',
+                description: 'Descripción no disponible',
+                instruction: 'Sigue la guía de colores.',
+                prompt: `Black and white coloring page, bold outlines, theme ${concept}, no text`,
+            };
+
+            const a1 = mergeAct(def1, levelsIn.act1_intro);
+            a1.items = coalesceList(a1.items, def1.items);
+            const a2 = mergeAct(def2, levelsIn.act2_matching);
+            a2.pairs = coalesceList(a2.pairs, def2.pairs);
+            const a3 = mergeAct(def3, levelsIn.act3_visual_selection);
+            a3.options = coalesceList(a3.options, def3.options);
+            const a4 = mergeAct(def4, levelsIn.act4_word_copy);
+            const a5 = mergeAct(def5, levelsIn.act5_tracing);
+            a5.words = coalesceList(a5.words, def5.words);
+            const a6 = mergeAct(def6, levelsIn.act6_workshop_3d);
+            a6.steps = coalesceList(a6.steps, def6.steps);
+            const a7 = mergeAct(def7, levelsIn.act7_coloring);
+
+            const layoutVariant = clampGuideLayout(data.layoutVariant);
+            return {
+                ...data,
+                concept,
+                gradeLevel: data.gradeLevel || fallbackGrade,
+                oa: data.oa || 'OA no especificado',
+                neep: data.neep || 'NEEP no especificado',
+                layoutVariant,
+                levels: {
+                    act1_intro: a1,
+                    act2_matching: a2,
+                    act3_visual_selection: a3,
+                    act4_word_copy: a4,
+                    act5_tracing: a5,
+                    act6_workshop_3d: a6,
+                    act7_coloring: a7,
+                },
+                extraPages: Array.isArray(data.extraPages) ? data.extraPages : [],
+            };
+        }
+
+        async function addExtraPageWithIA() {
+            if (!currentUser) return notify("Debes iniciar sesión con Google primero", "error");
+            if (!guideData) return notify("Primero genera una guía", "info");
+            const userHint = window.prompt("¿Qué tipo de hoja extra quieres agregar?", "Actividad de aplicación práctica");
+            if (userHint === null) return;
+
+            try {
+                const res = await fetch(`${API_BASE}/generate-extra-page`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ guide: guideData, userHint })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(apiErrDetail(data) || 'No se pudo generar la hoja extra');
+                if (!Array.isArray(guideData.extraPages)) guideData.extraPages = [];
+                guideData.extraPages.push(data);
+                renderAllPages(guideData);
+                document.getElementById('output').scrollIntoView({ behavior: 'smooth' });
+                notify("Hoja extra agregada correctamente.", "success");
+            } catch (e) {
+                notify(`Error al crear hoja extra: ${e.message}`, "error", 4500);
+            }
+        }
+
+        async function exportGuideToDrive() {
+            if (!currentUser) return notify("Debes iniciar sesión con Google primero", "error");
+            if (!guideData) return notify("Primero genera o importa una guía", "error");
+
+            try {
+                const res = await fetch(`${API_BASE}/drive/export-guide`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ content: guideData, filename: createSafeFilename() })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(apiErrDetail(data) || 'No se pudo guardar en Drive');
+                if (data.webViewLink) {
+                    window.open(data.webViewLink, '_blank');
+                }
+                notify(`Guía guardada en Drive: ${data.name || data.id}`, "success");
+            } catch (e) {
+                notify(`Error al exportar a Drive: ${e.message}`, "error", 4500);
+            }
+        }
+
+        function closeDriveModal() {
+            document.getElementById('drive-modal-backdrop').style.display = 'none';
+        }
+
+        function openDriveModal(files) {
+            const list = document.getElementById('drive-modal-list');
+            list.innerHTML = '';
+            files.forEach((f) => {
+                const btn = document.createElement('button');
+                btn.className = 'drive-item';
+                btn.innerHTML = `
+                    <div class="text-sm font-bold text-slate-100">${f.name || 'Sin nombre'}</div>
+                    <div class="text-xs text-slate-400 mt-1">${f.mimeType || 'unknown'} • ${f.modifiedTime || ''}</div>
+                `;
+                btn.onclick = () => importSingleDriveFile(f.id);
+                list.appendChild(btn);
+            });
+            document.getElementById('drive-modal-backdrop').style.display = 'flex';
+        }
+
+        async function importSingleDriveFile(fileId) {
+            try {
+                const importRes = await fetch(`${API_BASE}/drive/import-file`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ fileId })
+                });
+                const importData = await importRes.json().catch(() => ({}));
+                if (!importRes.ok) throw new Error(apiErrDetail(importData) || 'No se pudo importar el archivo');
+
+                if (importData.isJson && importData.parsed) {
+                    guideData = normalizeGuideData(importData.parsed);
+                    renderAllPages(guideData);
+                    document.getElementById('output').classList.remove('hidden');
+                    document.getElementById('empty-state').classList.add('hidden');
+                    closeDriveModal();
+                    document.getElementById('output').scrollIntoView({ behavior: 'smooth' });
+                    notify(`Archivo importado: ${importData.name}`, "success");
+                } else {
+                    notify(`Archivo importado (${importData.name}), pero no es JSON compatible.`, "info", 4200);
+                }
+            } catch (e) {
+                notify(`Error al importar desde Drive: ${e.message}`, "error", 4500);
+            }
+        }
+
+        async function importGuideFromDrive() {
+            if (!currentUser) return notify("Debes iniciar sesión con Google primero", "error");
+
+            try {
+                const listRes = await fetch(`${API_BASE}/drive/files?pageSize=10`, { credentials: 'include' });
+                const listData = await listRes.json().catch(() => ({}));
+                if (!listRes.ok) throw new Error(apiErrDetail(listData) || 'No se pudo listar Drive');
+
+                const files = listData.files || [];
+                if (!files.length) return notify("No tienes archivos recientes en Drive", "info");
+                openDriveModal(files);
+            } catch (e) {
+                notify(`Error al importar desde Drive: ${e.message}`, "error", 4500);
+            }
+        }
+
+        async function checkSession() {
+            try {
+                const res = await fetch(`${API_BASE}/auth/me`, { credentials: 'include' });
+                if (!res.ok) {
+                    currentUser = null;
+                    updateAuthUi();
+                    return;
+                }
+                currentUser = await res.json();
+                updateAuthUi();
+            } catch {
+                currentUser = null;
+                updateAuthUi();
+            }
+        }
 
         async function runIA() {
             const concept = document.getElementById('concept').value;
             const grade = document.getElementById('grade').value;
-            if(!concept) return alert("Escribe un tema primero");
+            if(!concept) return notify("Escribe un tema primero", "info");
+            if(!currentUser) return notify("Debes iniciar sesión con Google primero", "error");
 
             const loader = document.getElementById('loader');
             loader.classList.remove('hidden');
-            document.getElementById('loader-msg').innerText = "Gemini 2.0 está pensando...";
+            document.getElementById('loader-msg').innerText = "Generando guía (suele tardar 30–90 s)...";
+
+            const controller = new AbortController();
+            const guideGenLimitMs = 180000;
+            const abortTimer = setTimeout(() => controller.abort(), guideGenLimitMs);
 
             try {
-                const res = await fetch('http://localhost:8000/generate-guide', {
+                const res = await fetch(`${API_BASE}/generate-guide`, {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
+                    credentials: 'include',
+                    signal: controller.signal,
                     body: JSON.stringify({ concept, gradeLevel: grade })
                 });
-                const data = await res.json();
-                if(data.status === "error") throw new Error(data.message);
-                
-                guideData = data;
+                if (res.status === 401) {
+                    currentUser = null;
+                    updateAuthUi();
+                    throw new Error("Necesitas iniciar sesion con Google");
+                }
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(apiErrDetail(data) || `Error del servidor (${res.status})`);
+                }
+                const guideSrc = res.headers.get('X-EduGen-Guide-Source');
+                const levelsSrc = res.headers.get('X-EduGen-Levels-Applied');
+                const layoutVH = res.headers.get('X-EduGen-Layout-Variant');
+                if (guideSrc) console.info('[EduGen] Guía vía', guideSrc, 'levels=', levelsSrc, 'layout=', layoutVH);
+                if (data.status === "error") throw new Error(data.message || 'Error desconocido');
+
+                if (levelsSrc === 'defaults') {
+                    notify(
+                        'La IA no devolvió las actividades reconocibles: se rellenó la plantilla fija (PARTE 1, CONCEPTO A…). Mira la consola del backend (WARN guía) y/o cambia GEMINI_TEXT_MODELS en .env, luego reintenta.',
+                        'error',
+                        14000
+                    );
+                }
+
+                guideData = normalizeGuideData(data);
                 renderAllPages(guideData);
                 document.getElementById('output').classList.remove('hidden');
+                document.getElementById('empty-state').classList.add('hidden');
+                document.getElementById('btn-add-page').classList.remove('hidden');
                 document.getElementById('output').scrollIntoView({behavior: 'smooth'});
+                if (levelsSrc !== 'defaults') {
+                    notify('Guía generada correctamente.', 'success', 2800);
+                }
             } catch(e) {
                 console.error("Error IA:", e);
-                alert("Error al conectar con la IA: " + e.message);
+                const msg = e.name === 'AbortError'
+                    ? "Tiempo agotado generando la guía. Revisa el servidor o en .env usa GEMINI_TEXT_MODELS=gemini-2.5-flash,gemini-2.5-pro y GEMINI_REST_READ_TIMEOUT=150."
+                    : ("Error al conectar con la IA: " + e.message);
+                notify(msg, "error", 5500);
             } finally {
+                clearTimeout(abortTimer);
                 loader.classList.add('hidden');
             }
         }
 
+        const _docTitleDefault = document.title;
+        window.addEventListener('beforeprint', () => {
+            const c = (guideData && guideData.concept) || document.getElementById('concept')?.value || '';
+            if (c && String(c).trim()) {
+                document.title = `Guía NEEP — ${String(c).trim()}`.slice(0, 100);
+            }
+        });
+        window.addEventListener('afterprint', () => {
+            document.title = _docTitleDefault;
+        });
+
+        window.addEventListener('load', () => {
+            applyTheme();
+            checkSession();
+            initGuideStylePicker();
+            const out = document.getElementById('output');
+            if (out) out.addEventListener('click', handleOutputClick);
+        });
+
         function renderAllPages(data) {
             const output = document.getElementById('output');
             output.innerHTML = "";
+            output.classList.remove('guide-styled');
+            output.removeAttribute('data-pattern');
+            for (let i = output.style.length - 1; i >= 0; i--) {
+                output.style.removeProperty(output.style.item(i));
+            }
+
+            const g = guideLayoutProfile(data.layoutVariant);
+            output.dataset.guideLayout = g.lv;
+
+            const act2Spread = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                        ${data.levels.act2_matching.pairs.map((p) => `
+                            <div class="p-4 bg-white border-4 border-slate-200 rounded-2xl shadow-sm flex flex-col gap-3 print-avoid-break">
+                                <div class="text-center font-black text-base border-b-2 border-slate-100 pb-2">${p.left}</div>
+                                <div class="text-center text-3xl">${p.emoji}</div>
+                                <div class="gv-match-accent text-center font-bold text-sm leading-tight text-slate-600 p-3 border-2 border-indigo-300 rounded-xl">${p.right}</div>
+                            </div>
+                        `).join('')}
+                    </div>`;
+            const act2Classic = `
+                    <div class="grid grid-cols-5 gap-4 items-center">
+                        <div class="col-span-2 flex flex-col gap-6">
+                            ${data.levels.act2_matching.pairs.map((p) => `<div class="p-4 bg-white border-4 border-slate-200 rounded-2xl text-center font-black text-xl shadow-sm">${p.left}</div>`).join('')}
+                        </div>
+                        <div class="text-center text-4xl opacity-20">↔️</div>
+                        <div class="col-span-2 flex flex-col gap-6">
+                            ${data.levels.act2_matching.pairs.map((p) => `
+                                <div class="gv-match-accent p-4 bg-white border-4 border-indigo-400 rounded-2xl flex items-center gap-4 shadow-sm">
+                                    <span class="text-4xl">${p.emoji}</span>
+                                    <span class="font-bold text-sm leading-tight text-slate-600">${p.right}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>`;
+            const act2Block = g.lv === 'spread' ? act2Spread : act2Classic;
+
+            const act1Gap = g.lv === 'compact' ? 'gap-3' : 'gap-6';
+            const objListCls = g.lv === 'compact' ? 'space-y-1 mb-2 text-xs' : 'space-y-2 mb-4 text-sm';
+            const writerPad = g.lv === 'compact' ? 'p-4' : 'p-8';
+            const act3InstMb = g.lv === 'compact' ? 'mb-4 text-base' : 'mb-8 text-lg';
 
             // --- PAGE 1: Intro & Activity 1 ---
             const page1 = createPage();
             page1.innerHTML = `
-                <div class="flex justify-between items-end border-b-4 border-black pb-2 mb-4">
-                    <div class="w-16 h-16 bg-slate-100 border-2 border-dashed border-slate-400 rounded flex items-center justify-center text-[10px] font-bold text-slate-400">LOGO</div>
+                <div class="${g.hdrBar}">
+                    <div class="${g.logoBox} bg-slate-100 border-2 border-dashed border-slate-400 rounded flex items-center justify-center font-bold text-slate-400">LOGO</div>
                     <div class="flex-grow ml-6 flex flex-col gap-2">
-                        <div class="flex items-center gap-2 text-xl font-black">NOMBRE: <div class="flex-grow border-b-2 border-slate-300"></div></div>
+                        <div class="flex items-center gap-2 ${g.nameRow} font-black">NOMBRE: <div class="flex-grow border-b-2 border-slate-300"></div></div>
                         <div class="flex justify-between text-sm font-bold text-slate-500">
                             <span>FECHA: ___ / ___ / _____</span>
                             <span>CURSO: ${data.gradeLevel || '---'}</span>
@@ -198,39 +1252,48 @@
                     </div>
                 </div>
 
-                <div class="bg-indigo-50 border-2 border-indigo-200 p-3 rounded-xl text-xs font-bold text-slate-700 leading-tight">
-                    <p class="text-indigo-600 mb-1">MARCO CURRICULAR</p>
+                <div class="gv-curr-box print-avoid-break bg-indigo-50 border-2 border-indigo-200 ${g.currPad} ${g.currText} font-bold text-slate-700 leading-tight">
+                    <p class="gv-curr-label text-indigo-600 mb-1">MARCO CURRICULAR</p>
                     <p>${data.oa}</p>
                     <p class="mt-1 text-slate-500">NEEP: ${data.neep}</p>
                 </div>
 
-                <div class="p-6 bg-amber-50 border-4 border-amber-400 rounded-3xl relative mt-4 shadow-sm">
-                    <div class="absolute -top-3 left-10 bg-amber-400 text-black px-4 py-1 rounded-full text-xs font-bold uppercase">Objetivo de la sesión</div>
-                    <h2 class="text-center text-3xl font-black text-amber-800 mb-4 tracking-tighter">I. CONOCER: ${data.concept.toUpperCase()}</h2>
-                    <div class="flex flex-wrap justify-center gap-4">
+                <div class="gv-obj-shell print-avoid-break ${g.objPad} bg-amber-50 border-4 border-amber-400 rounded-3xl relative mt-4 shadow-sm">
+                    <div class="gv-obj-pill absolute -top-3 left-10 bg-amber-400 text-black px-4 py-1 rounded-full text-xs font-bold uppercase">Objetivo de la sesión</div>
+                    <h2 class="text-center font-black text-amber-800 tracking-tighter ${g.objTitle}">I. CONOCER: ${escHtml((data.concept || '').toUpperCase())}</h2>
+                    <ul class="${objListCls} font-bold text-amber-900 leading-snug list-none px-1">
+                        ${(Array.isArray(data.learningObjectives) && data.learningObjectives.length
+                            ? data.learningObjectives
+                            : [`Explorar ${escHtml(data.concept || '')}`, `Aplicar ideas sobre ${escHtml(data.concept || '')}`]
+                        ).map((o) => `
+                            <li class="flex gap-2"><span class="gv-obj-li-bullet text-amber-600 shrink-0">•</span><span class="gv-obj-li-text">${escHtml(o)}</span></li>
+                        `).join('')}
+                    </ul>
+                    <p class="text-center text-[10px] font-bold text-amber-800/70 uppercase tracking-wide mb-1">Palabra clave (trazo)</p>
+                    <div class="flex flex-wrap justify-center gap-2 opacity-90">
                         ${renderObjectiveGrid(data.concept)}
                     </div>
                 </div>
 
-                <div class="mt-8">
+                <div class="mt-8 print-avoid-break">
                     <div class="flex justify-between items-center mb-4">
-                        <h3 class="text-2xl font-black text-rose-600 italic">1. 📚 ${data.levels.act1_intro.title}</h3>
+                        <h3 class="guide-act-title ${g.actTitle} font-black italic">1. 📚 ${data.levels.act1_intro.title}</h3>
                         <span class="bg-slate-100 px-3 py-1 rounded-full text-xs font-bold">4 PUNTOS</span>
                     </div>
-                    <p class="text-slate-600 font-bold mb-6">${data.levels.act1_intro.description}</p>
-                    <div class="flex flex-col gap-6">
+                    <p class="text-slate-600 font-bold ${g.lv === 'compact' ? 'mb-3' : 'mb-6'}">${data.levels.act1_intro.description}</p>
+                    <div class="flex flex-col ${act1Gap}">
                         ${data.levels.act1_intro.items.map((item, i) => `
-                            <div class="flex items-center gap-6 bg-white border-2 border-slate-200 p-4 rounded-3xl hover:border-indigo-300 transition-all shadow-sm">
-                                <div class="img-wrapper">
+                            <div class="${g.act1Row} bg-white border-2 border-slate-200 ${g.act1ItemPad} rounded-3xl hover:border-indigo-300 transition-all shadow-sm">
+                                <div class="img-wrapper shrink-0">
                                     <div class="img-controls">
-                                        <button onclick="regenerateImg(this, '${item.prompt.replace(/'/g, "\\'")}')" class="btn-img-ctrl" title="Regenerar">🔄</button>
-                                        <button onclick="editImgPrompt(this)" class="btn-img-ctrl" title="Editar Prompt">✏️</button>
+                                        <button type="button" class="btn-img-ctrl js-regen-img" data-prompt="${encodeURIComponent(safeImagePrompt(item.prompt))}" title="Regenerar">🔄</button>
+                                        <button type="button" class="btn-img-ctrl js-edit-img" title="Editar prompt">✏️</button>
                                     </div>
-                                    <img src="https://pollinations.ai/p/${encodeURIComponent(item.prompt + ", " + IMAGE_SUFFIX)}?seed=${Math.random()}" class="w-24 h-24 rounded-2xl object-cover bg-slate-100 border-2 border-slate-100">
+                                    <img ${guideImageAttrs(item.prompt, g.act1Img)}>
                                 </div>
-                                <div class="flex-grow">
+                                <div class="flex-grow min-w-0">
                                     <p class="text-xs font-black text-slate-400 uppercase mb-1">${item.info}</p>
-                                    <div class="flex gap-1">${renderTraceWord(item.name)}</div>
+                                    <div class="flex gap-1 flex-wrap justify-center sm:justify-start">${renderTraceWord(item.name)}</div>
                                 </div>
                             </div>
                         `).join('')}
@@ -242,40 +1305,27 @@
             // --- PAGE 2: Matching & Visual Selection ---
             const page2 = createPage();
             page2.innerHTML = `
-                <div class="mb-10">
-                    <h3 class="text-2xl font-black text-rose-600 italic mb-2">2. 🤝 ${data.levels.act2_matching.title}</h3>
-                    <p class="text-slate-600 font-bold mb-8">${data.levels.act2_matching.description}</p>
-                    <div class="grid grid-cols-5 gap-4 items-center">
-                        <div class="col-span-2 flex flex-col gap-6">
-                            ${data.levels.act2_matching.pairs.map(p => `<div class="p-4 bg-white border-4 border-slate-200 rounded-2xl text-center font-black text-xl shadow-sm">${p.left}</div>`).join('')}
-                        </div>
-                        <div class="text-center text-4xl opacity-20">↔️</div>
-                        <div class="col-span-2 flex flex-col gap-6">
-                            ${data.levels.act2_matching.pairs.map(p => `
-                                <div class="p-4 bg-white border-4 border-indigo-400 rounded-2xl flex items-center gap-4 shadow-sm">
-                                    <span class="text-4xl">${p.emoji}</span>
-                                    <span class="font-bold text-sm leading-tight text-slate-600">${p.right}</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
+                <div class="mb-10 print-avoid-break">
+                    <h3 class="guide-act-title ${g.actTitle} font-black italic mb-2">2. 🤝 ${data.levels.act2_matching.title}</h3>
+                    <p class="text-slate-600 font-bold ${g.actDescMb}">${data.levels.act2_matching.description}</p>
+                    ${act2Block}
                 </div>
 
-                <div class="mt-12">
-                    <h3 class="text-2xl font-black text-rose-600 italic mb-2">3. 🔍 ${data.levels.act3_visual_selection.title}</h3>
-                    <p class="text-slate-600 font-bold mb-8">${data.levels.act3_visual_selection.description}</p>
-                    <div class="p-6 bg-slate-50 border-4 border-slate-200 rounded-3xl">
-                        <p class="text-center text-lg font-black mb-8 uppercase text-indigo-700">${data.levels.act3_visual_selection.instruction}</p>
-                        <div class="flex justify-around gap-10">
-                            ${data.levels.act3_visual_selection.options.map(opt => `
+                <div class="mt-12 print-avoid-break">
+                    <h3 class="guide-act-title ${g.actTitle} font-black italic mb-2">3. 🔍 ${data.levels.act3_visual_selection.title}</h3>
+                    <p class="text-slate-600 font-bold ${g.actDescMb}">${data.levels.act3_visual_selection.description}</p>
+                    <div class="g-soft-panel p-6 bg-slate-50 border-4 border-slate-200 rounded-3xl print-avoid-break">
+                        <p class="gv-act3-inst text-center font-black ${act3InstMb} uppercase text-indigo-700">${data.levels.act3_visual_selection.instruction}</p>
+                        <div class="${g.a3Flex}">
+                            ${data.levels.act3_visual_selection.options.map((opt) => `
                                 <div class="flex flex-col items-center gap-4">
                                     <div class="img-wrapper group">
                                         <div class="img-controls">
-                                            <button onclick="regenerateImg(this, '${opt.prompt.replace(/'/g, "\\'")}')" class="btn-img-ctrl">🔄</button>
-                                            <button onclick="editImgPrompt(this)" class="btn-img-ctrl">✏️</button>
+                                            <button type="button" class="btn-img-ctrl js-regen-img" data-prompt="${encodeURIComponent(safeImagePrompt(opt.prompt))}">🔄</button>
+                                            <button type="button" class="btn-img-ctrl js-edit-img">✏️</button>
                                         </div>
-                                        <div class="w-56 h-56 border-4 border-dashed border-slate-300 rounded-3xl bg-white overflow-hidden shadow-lg flex items-center justify-center p-2">
-                                            <img src="https://pollinations.ai/p/${encodeURIComponent(opt.prompt + ", " + IMAGE_SUFFIX)}?seed=${Math.random()}" class="w-full h-full object-contain">
+                                        <div class="${g.a3Box} border-4 border-dashed border-slate-300 rounded-3xl bg-white overflow-hidden shadow-lg flex items-center justify-center p-2">
+                                            <img ${guideImageAttrs(opt.prompt, 'w-full h-full object-contain min-h-[12rem]')}>
                                         </div>
                                     </div>
                                     <span class="text-3xl font-black text-slate-300 italic opacity-50">${opt.label}</span>
@@ -290,20 +1340,20 @@
             // --- PAGE 3: Tracing & Writing ---
             const page3 = createPage();
             page3.innerHTML = `
-                <div class="mb-10">
-                    <h3 class="text-2xl font-black text-rose-600 italic mb-2">4. ✍️ ${data.levels.act4_word_copy.title}</h3>
-                    <p class="text-slate-600 font-bold mb-8">${data.levels.act4_word_copy.description}</p>
-                    <div class="bg-indigo-50 border-4 border-indigo-200 p-8 rounded-3xl">
+                <div class="mb-10 print-avoid-break">
+                    <h3 class="guide-act-title ${g.actTitle} font-black italic mb-2">4. ✍️ ${data.levels.act4_word_copy.title}</h3>
+                    <p class="text-slate-600 font-bold ${g.actDescMb}">${data.levels.act4_word_copy.description}</p>
+                    <div class="gv-writer-shell print-avoid-break bg-indigo-50 border-4 border-indigo-200 ${writerPad} rounded-3xl">
                         <div class="flex flex-wrap justify-center gap-4 mb-8">
-                            ${data.levels.act4_word_copy.phrase.split(' ').map(word => `
-                                <div class="flex gap-1">${word.split('').map(c => `<div class="text-4xl font-black text-indigo-900 w-12 text-center uppercase">${c}</div>`).join('')}</div>
+                            ${data.levels.act4_word_copy.phrase.split(' ').map((word) => `
+                                <div class="flex gap-1">${word.split('').map((c) => `<div class="gv-writer-char font-black text-indigo-900 ${g.writerChar} text-center uppercase">${c}</div>`).join('')}</div>
                             `).join('<div class="w-8"></div>')}
                         </div>
                         <div class="h-px bg-indigo-200 w-full mb-8 border-dashed border-t-2"></div>
                         <div class="flex flex-wrap justify-center gap-4">
-                            ${data.levels.act4_word_copy.phrase.split(' ').map(word => `
-                                <div class="flex gap-1">${word.split('').map(c => `
-                                    <div class="w-12 h-12 border-2 border-slate-300 bg-white rounded-lg flex items-center justify-center font-trace text-3xl">
+                            ${data.levels.act4_word_copy.phrase.split(' ').map((word) => `
+                                <div class="flex gap-1">${word.split('').map((c) => `
+                                    <div class="${g.writerBox} border-2 border-slate-300 bg-white rounded-lg flex items-center justify-center font-trace">
                                         ${isTracing ? c : ''}
                                     </div>
                                 `).join('')}</div>
@@ -312,16 +1362,16 @@
                     </div>
                 </div>
 
-                <div class="mt-12">
-                    <h3 class="text-2xl font-black text-rose-600 italic mb-2">5. 📍 ${data.levels.act5_tracing.title}</h3>
+                <div class="mt-12 print-avoid-break">
+                    <h3 class="guide-act-title ${g.actTitle} font-black italic mb-2">5. 📍 ${data.levels.act5_tracing.title}</h3>
                     <p class="text-slate-600 font-bold mb-6">${data.levels.act5_tracing.description}</p>
                     <div class="flex flex-col gap-6">
-                        ${data.levels.act5_tracing.words.map(w => `
+                        ${data.levels.act5_tracing.words.map((w) => `
                             <div class="flex items-center gap-8 bg-white border-4 border-slate-100 p-6 rounded-3xl shadow-sm">
-                                <span class="text-6xl">${w.emoji}</span>
+                                <span class="${g.lv === 'compact' ? 'text-4xl' : 'text-6xl'}">${w.emoji}</span>
                                 <div class="flex-grow flex flex-wrap gap-2">
-                                    ${w.word.split('').map(c => `
-                                        <div class="w-14 h-14 border-4 border-slate-200 rounded-xl flex items-center justify-center font-trace text-4xl font-bold bg-slate-50">
+                                    ${w.word.split('').map((c) => `
+                                        <div class="${g.traceCell} border-4 border-slate-200 rounded-xl flex items-center justify-center font-trace font-bold bg-slate-50">
                                             ${isTracing ? c : ''}
                                         </div>
                                     `).join('')}
@@ -333,14 +1383,14 @@
             `;
             output.appendChild(page3);
 
-            // --- PAGE 4: Workshop & Ticket ---
+            // --- PAGE 4: Workshop & Coloring ---
             const page4 = createPage();
             page4.innerHTML = `
-                <div class="mb-10">
-                    <h3 class="text-2xl font-black text-rose-600 italic mb-2">6. 🖐️ ${data.levels.act6_workshop_3d.title}</h3>
-                    <p class="text-slate-600 font-bold mb-8">${data.levels.act6_workshop_3d.description}</p>
+                <div class="mb-10 print-avoid-break">
+                    <h3 class="guide-act-title ${g.actTitle} font-black italic mb-2">6. 🖐️ ${data.levels.act6_workshop_3d.title}</h3>
+                    <p class="text-slate-600 font-bold ${g.actDescMb}">${data.levels.act6_workshop_3d.description}</p>
                     <div class="flex flex-col gap-4">
-                        ${data.levels.act6_workshop_3d.steps.map(s => `
+                        ${data.levels.act6_workshop_3d.steps.map((s) => `
                             <div class="flex items-center gap-6 p-5 bg-white border-4 ${s.color == 'red' ? 'border-red-400 bg-red-50' : s.color=='blue' ? 'border-blue-400 bg-blue-50' : 'border-amber-400 bg-amber-50'} rounded-3xl shadow-sm">
                                 <div class="w-12 h-12 rounded-full bg-slate-900 text-white flex items-center justify-center text-2xl font-black">${s.step}</div>
                                 <div class="flex-grow">
@@ -353,43 +1403,73 @@
                     </div>
                 </div>
 
-                <div class="mt-10">
-                    <h3 class="text-2xl font-black text-rose-600 italic mb-2">7. 🎨 ${data.levels.act7_coloring.title}</h3>
+                <div class="mt-10 print-avoid-break">
+                    <h3 class="guide-act-title ${g.actTitle} font-black italic mb-2">7. 🎨 ${data.levels.act7_coloring.title}</h3>
                     <p class="text-slate-600 font-bold mb-4">${data.levels.act7_coloring.description}</p>
-                    <div class="p-8 border-4 border-slate-200 bg-white rounded-3xl flex flex-col items-center gap-4">
-                        <p class="text-xs font-black text-indigo-600 italic uppercase">Instrucción: ${data.levels.act7_coloring.instruction}</p>
-                        <div class="w-full h-48 border-4 border-slate-100 flex items-center justify-center text-slate-200 text-8xl font-black opacity-10">
-                            PINTA AQUÍ
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-auto border-4 border-black p-8 rounded-3xl bg-slate-900 text-white relative">
-                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-black px-6 py-1 rounded-full text-xs font-black uppercase border-2 border-black">✅ Ticket de Salida</div>
-                    <p class="text-center text-2xl font-black mb-8 uppercase tracking-tighter">${data.levels.ticket_salida.question}</p>
-                    <div class="flex justify-center gap-20">
-                        ${data.levels.ticket_salida.options.map(opt => `
-                            <div class="flex flex-col items-center gap-2 transition hover:scale-110 cursor-pointer">
-                                <div class="w-20 h-20 rounded-3xl border-4 ${opt.color == 'green' ? 'border-green-400' : 'border-red-400'} flex items-center justify-center text-5xl bg-white/10 text-white shadow-2xl">${opt.emoji}</div>
-                                <span class="text-lg font-black uppercase tracking-widest">${opt.text}</span>
+                    <div class="p-8 border-4 border-slate-200 bg-white rounded-3xl flex flex-col items-center gap-4 print-avoid-break">
+                        <p class="gv-act7-inst text-xs font-black text-indigo-600 italic uppercase text-center">Instrucción: ${data.levels.act7_coloring.instruction}</p>
+                        <div class="img-wrapper w-full max-w-xl">
+                            <div class="img-controls">
+                                <button type="button" class="btn-img-ctrl js-regen-img" data-prompt="${encodeURIComponent(safeImagePrompt(data.levels.act7_coloring.prompt))}" title="Regenerar">🔄</button>
+                                <button type="button" class="btn-img-ctrl js-edit-img" title="Editar prompt">✏️</button>
                             </div>
-                        `).join('')}
+                            <div class="w-full ${g.a7ImgWrap} border-4 border-slate-100 rounded-3xl overflow-hidden bg-slate-50 flex items-center justify-center">
+                                <img ${guideImageAttrs(data.levels.act7_coloring.prompt, 'w-full h-full object-contain')}>
+                            </div>
+                        </div>
                     </div>
                 </div>
             `;
             output.appendChild(page4);
+
+            // --- EXTRA PAGES GENERATED WITH IA ---
+            const extraPages = Array.isArray(data.extraPages) ? data.extraPages : [];
+            extraPages.forEach((extra, index) => {
+                const p = createPage();
+                const blocks = Array.isArray(extra.blocks) ? extra.blocks : [];
+                p.innerHTML = `
+                    <div class="mb-6 border-b-4 border-slate-900 pb-3">
+                        <p class="text-xs font-black tracking-widest text-violet-600">HOJA EXTRA ${index + 1}</p>
+                        <h3 class="text-3xl font-black text-slate-900 tracking-tight mt-1">${extra.title || 'ACTIVIDAD EXTRA'}</h3>
+                        <p class="text-sm text-slate-600 font-bold mt-1">${extra.subtitle || ''}</p>
+                    </div>
+                    <div class="bg-violet-50 border-2 border-violet-200 rounded-2xl p-4 mb-6">
+                        <p class="text-sm font-bold text-violet-700">${extra.instructions || 'Sigue las instrucciones de la actividad.'}</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-5">
+                        ${blocks.map((b) => `
+                            <div class="border-2 border-slate-200 rounded-2xl p-4 bg-white">
+                                <h4 class="guide-act-title text-xl font-black mb-2">${b.heading || 'Bloque'}</h4>
+                                <p class="text-sm text-slate-700 font-semibold mb-4">${b.content || ''}</p>
+                                <div class="img-wrapper">
+                                    <div class="img-controls">
+                                        <button type="button" class="btn-img-ctrl js-regen-img" data-prompt="${encodeURIComponent(safeImagePrompt(b.prompt || data.concept))}" title="Regenerar">🔄</button>
+                                        <button type="button" class="btn-img-ctrl js-edit-img" title="Editar prompt">✏️</button>
+                                    </div>
+                                    <div class="w-full h-56 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50 overflow-hidden">
+                                        <img ${guideImageAttrs(b.prompt || data.concept, 'w-full h-full object-contain min-h-[14rem]')}>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                output.appendChild(p);
+            });
+            applyGuideStyleToOutput();
+            applyEditModeToPages();
         }
 
         function createPage() {
             const el = document.createElement('div');
-            el.className = 'page fade-in';
+            el.className = 'page guide-sheet fade-in';
             return el;
         }
 
         function renderObjectiveGrid(text) {
-            return text.toUpperCase().split('').map(c => `
+            return (String(text || '').toUpperCase()).split('').map(c => `
                 <div class="flex flex-col items-center gap-1">
-                    <div class="box border-amber-800 text-amber-900">${c}</div>
+                    <div class="gv-trace-cell box border-2 border-amber-800 text-amber-900 w-10 h-10 flex items-center justify-center rounded-lg text-sm font-black">${c}</div>
                     <div class="box-copy font-trace text-2xl">${isTracing ? c : ''}</div>
                 </div>
             `).join('');
@@ -408,32 +1488,299 @@
             if(guideData) renderAllPages(guideData);
         }
 
-        // --- IMAGE CONTROLS ---
+        // --- IMAGE CONTROLS (delegación en #output + refreshGuideImage) ---
         function regenerateImg(btn, prompt) {
             const wrapper = btn.closest('.img-wrapper');
-            const img = wrapper.querySelector('img');
-            const newSeed = Math.floor(Math.random() * 1000000);
-            const currentUrl = new URL(img.src);
-            currentUrl.searchParams.set('seed', newSeed);
-            img.src = currentUrl.toString();
-            
-            // Efecto visual de carga
-            img.style.opacity = "0.5";
-            img.onload = () => img.style.opacity = "1";
+            const img = wrapper && wrapper.querySelector('img');
+            if (img) refreshGuideImage(img, prompt);
         }
 
-        function editImgPrompt(btn) {
-            const wrapper = btn.closest('.img-wrapper');
-            const img = wrapper.querySelector('img');
-            const newPrompt = prompt("Describe qué quieres que aparezca en la imagen:", "Clasificación de animales");
+        // --- EVALUATION MODULE (Document Upload & Bloom Taxonomy) ---
+        
+        // Bloom color scheme: level -> {color, darkText}
+        const BLOOM_COLORS = {
+            'recognize': { bg: 'bg-blue-100', text: 'text-blue-900', border: 'border-blue-300', badge: 'bg-blue-500' },
+            'understand': { bg: 'bg-green-100', text: 'text-green-900', border: 'border-green-300', badge: 'bg-green-500' },
+            'apply': { bg: 'bg-yellow-100', text: 'text-yellow-900', border: 'border-yellow-300', badge: 'bg-yellow-500' },
+            'analyze': { bg: 'bg-orange-100', text: 'text-orange-900', border: 'border-orange-300', badge: 'bg-orange-500' },
+            'evaluate': { bg: 'bg-red-100', text: 'text-red-900', border: 'border-red-300', badge: 'bg-red-500' },
+            'create': { bg: 'bg-purple-100', text: 'text-purple-900', border: 'border-purple-300', badge: 'bg-purple-500' },
+        };
+
+        let currentEvaluation = null;
+
+        function showEvaluationModal() {
+            const modal = document.getElementById('evaluation-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function hideEvaluationModal() {
+            const modal = document.getElementById('evaluation-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        async function handleDocumentUpload(e) {
+            e.preventDefault();
             
-            if (newPrompt) {
-                const fullPrompt = `${newPrompt}, ${IMAGE_SUFFIX}`;
-                const newUrl = `https://pollinations.ai/p/${encodeURIComponent(fullPrompt)}?seed=${Math.random()}`;
-                img.src = newUrl;
-                img.style.opacity = "0.5";
-                img.onload = () => img.style.opacity = "1";
+            if (!currentUser) {
+                notify('Por favor inicia sesión primero', 'error');
+                return;
             }
+
+            const fileInput = document.getElementById('evaluation-file');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                notify('Selecciona un archivo', 'error');
+                return;
+            }
+
+            // Validate file type
+            const validTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
+            if (!validTypes.includes(file.type)) {
+                notify('Formato no válido. Usa PDF, DOCX o TXT.', 'error');
+                return;
+            }
+
+            // Validate file size (10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                notify('Archivo muy grande. Máximo 10 MB.', 'error');
+                return;
+            }
+
+            showLoader('Procesando documento y generando evaluación...');
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('num_items', document.getElementById('evaluation-items-count').value || 10);
+            formData.append('difficulty', document.getElementById('evaluation-difficulty').value || 'mixed');
+
+            try {
+                const response = await fetch(`${API_BASE}/evaluation/generate-from-document`, {
+                    method: 'POST',
+                    credentials: 'include',
+                    body: formData,
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Error al generar evaluación');
+                }
+
+                const data = await response.json();
+                currentEvaluation = data;
+                
+                hideLoader();
+                hideEvaluationModal();
+                displayEvaluation(data);
+                notify('Evaluación generada exitosamente', 'success');
+            } catch (error) {
+                hideLoader();
+                notify(`Error: ${error.message}`, 'error');
+                console.error(error);
+            }
+        }
+
+        function displayEvaluation(evalData) {
+            const container = document.getElementById('evaluation-container');
+            
+            let html = `
+                <div class="bg-white rounded-lg shadow-xl p-6 mb-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-900">Evaluación Generada</h2>
+                            <p class="text-sm text-slate-600 mt-1">📄 ${evalData.source_document}</p>
+                            <p class="text-sm text-slate-600">${evalData.items_count} preguntas - Niveles de Bloom variados</p>
+                        </div>
+                        <button onclick="downloadEvaluationJSON()" class="btn-ui px-4 py-2 bg-indigo-600 hover:bg-indigo-500 border border-indigo-400 rounded-lg text-sm">
+                            ⬇️ Descargar JSON
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+            `;
+
+            if (evalData.items && Array.isArray(evalData.items)) {
+                evalData.items.forEach((item, idx) => {
+                    const bloomLevel = (item.bloom_level || 'recognize').toLowerCase();
+                    const colors = BLOOM_COLORS[bloomLevel] || BLOOM_COLORS['recognize'];
+                    
+                    html += `
+                        <div class="evaluation-item ${colors.bg} ${colors.border} border-2 rounded-lg p-4 hover:shadow-lg transition-shadow" data-item-id="${item.id || idx}">
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="${colors.badge} text-white text-xs font-bold px-3 py-1 rounded-full uppercase">
+                                            ${item.bloom_label || bloomLevel}
+                                        </span>
+                                        <span class="text-xs text-slate-600">P. ${idx + 1}</span>
+                                    </div>
+                                    <p class="text-base font-semibold ${colors.text} mb-3">${escHtml(item.enunciation || '')}</p>
+                                    
+                                    <div class="space-y-1 mb-3">
+                    `;
+
+                    if (item.options && Array.isArray(item.options)) {
+                        item.options.forEach((opt, optIdx) => {
+                            const isCorrect = optIdx === item.correct_option;
+                            html += `
+                                <div class="flex items-center gap-2 text-sm ${isCorrect ? 'font-bold text-green-700' : 'text-slate-700'}">
+                                    <span>${String.fromCharCode(65 + optIdx)}.</span>
+                                    <span>${escHtml(opt)}</span>
+                                    ${isCorrect ? '<span class="text-green-600 ml-auto">✓ CORRECTA</span>' : ''}
+                                </div>
+                            `;
+                        });
+                    }
+
+                    html += `
+                                    </div>
+                                    
+                                    ${item.source_snippet ? `<p class="text-xs text-slate-500 italic mb-2">Referencia: "${escHtml(item.source_snippet.substring(0, 60))}..."</p>` : ''}
+                                </div>
+                                <button class="reroll-btn text-xl hover:scale-110 transition-transform" onclick="rerollItem('${escHtml(item.id || idx)}', '${bloomLevel}')" title="Generar nueva pregunta">🔄</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            html += `
+                </div>
+                <div class="mt-6 flex gap-3 justify-center">
+                    <button onclick="startNewEvaluation()" class="btn-ui px-6 py-3 bg-indigo-600 hover:bg-indigo-500 border border-indigo-400 rounded-lg">
+                        ✨ Nueva Evaluación
+                    </button>
+                    <button onclick="clearEvaluation()" class="btn-ui px-6 py-3 bg-slate-600 hover:bg-slate-500 border border-slate-400 rounded-lg">
+                        Cerrar
+                    </button>
+                </div>
+            `;
+
+            container.innerHTML = html;
+            container.classList.remove('hidden');
+        }
+
+        async function rerollItem(itemId, bloomLevel) {
+            if (!currentEvaluation) return;
+
+            const btn = document.querySelector(`[onclick="rerollItem('${itemId}', '${bloomLevel}')"]`);
+            if (btn) btn.disabled = true;
+
+            showLoader('Regenerando pregunta...');
+
+            try {
+                const response = await fetch(`${API_BASE}/evaluation/reroll-item`, {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        evaluation_id: currentEvaluation.evaluation_id,
+                        item_id: itemId,
+                        bloom_level: bloomLevel,
+                        document_context: currentEvaluation.document_context || '',
+                    }),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Error al regenerar pregunta');
+                }
+
+                const newItem = await response.json();
+                
+                // Update item in current evaluation
+                const itemIdx = currentEvaluation.items.findIndex(i => (i.id || i.id_placeholder) === itemId);
+                if (itemIdx >= 0) {
+                    currentEvaluation.items[itemIdx] = newItem;
+                    // Re-render single item
+                    const itemEl = document.querySelector(`[data-item-id="${itemId}"]`);
+                    if (itemEl) {
+                        const colors = BLOOM_COLORS[bloomLevel] || BLOOM_COLORS['recognize'];
+                        itemEl.innerHTML = `
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="${colors.badge} text-white text-xs font-bold px-3 py-1 rounded-full uppercase">
+                                            ${newItem.bloom_label || bloomLevel}
+                                        </span>
+                                    </div>
+                                    <p class="text-base font-semibold ${colors.text} mb-3">${escHtml(newItem.enunciation || '')}</p>
+                                    <div class="space-y-1 mb-3">
+                                        ${(newItem.options || []).map((opt, i) => `
+                                            <div class="flex items-center gap-2 text-sm ${i === newItem.correct_option ? 'font-bold text-green-700' : 'text-slate-700'}">
+                                                <span>${String.fromCharCode(65 + i)}.</span>
+                                                <span>${escHtml(opt)}</span>
+                                                ${i === newItem.correct_option ? '<span class="text-green-600 ml-auto">✓ CORRECTA</span>' : ''}
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <button class="reroll-btn text-xl hover:scale-110 transition-transform" onclick="rerollItem('${escHtml(newItem.id || itemId)}', '${bloomLevel}')" title="Generar nueva pregunta">🔄</button>
+                            </div>
+                        `;
+                    }
+                }
+
+                hideLoader();
+                notify('Pregunta regenerada', 'success');
+            } catch (error) {
+                hideLoader();
+                notify(`Error: ${error.message}`, 'error');
+                console.error(error);
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function downloadEvaluationJSON() {
+            if (!currentEvaluation) return;
+            const json = JSON.stringify(currentEvaluation, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `evaluacion-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function startNewEvaluation() {
+            clearEvaluation();
+            showEvaluationModal();
+        }
+
+        function clearEvaluation() {
+            currentEvaluation = null;
+            const container = document.getElementById('evaluation-container');
+            if (container) container.classList.add('hidden');
+            const form = document.getElementById('evaluation-form');
+            if (form) form.reset();
+        }
+
+        function showLoader(msg) {
+            const loader = document.getElementById('loader');
+            const loaderMsg = document.getElementById('loader-msg');
+            if (loader && loaderMsg) {
+                loaderMsg.textContent = msg || 'Procesando...';
+                loader.classList.remove('hidden');
+            }
+        }
+
+        function hideLoader() {
+            const loader = document.getElementById('loader');
+            if (loader) loader.classList.add('hidden');
+        }
+
+        function escHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return String(text || '').replace(/[&<>"']/g, m => map[m]);
         }
     </script>
 </body>
